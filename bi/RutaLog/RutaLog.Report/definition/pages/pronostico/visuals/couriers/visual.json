@@ -1,0 +1,39 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.0.0/schema.json",
+  "name": "couriers",
+  "position": {
+    "x": 960,
+    "y": 10,
+    "z": 3,
+    "width": 300,
+    "height": 110,
+    "tabOrder": 3
+  },
+  "visual": {
+    "visualType": "card",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Medidas"
+                    }
+                  },
+                  "Property": "Couriers sugeridos (máx. día)"
+                }
+              },
+              "queryRef": "Medidas.Couriers sugeridos (máx. día)",
+              "nativeQueryRef": "Couriers sugeridos (máx. día)",
+              "displayName": "Couriers a programar (día más cargado)"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

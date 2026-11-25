@@ -1,0 +1,106 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.0.0/schema.json",
+  "name": "tablaPronostico",
+  "position": {
+    "x": 20,
+    "y": 480,
+    "z": 5,
+    "width": 1240,
+    "height": 230,
+    "tabOrder": 5
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "pronostico_ml"
+                    }
+                  },
+                  "Property": "fecha"
+                }
+              },
+              "queryRef": "pronostico_ml.fecha",
+              "nativeQueryRef": "fecha",
+              "displayName": "Fecha"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "pronostico_ml"
+                    }
+                  },
+                  "Property": "conjunto"
+                }
+              },
+              "queryRef": "pronostico_ml.conjunto",
+              "nativeQueryRef": "conjunto",
+              "displayName": "Conjunto"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Medidas"
+                    }
+                  },
+                  "Property": "Envíos reales"
+                }
+              },
+              "queryRef": "Medidas.Envíos reales",
+              "nativeQueryRef": "Envíos reales",
+              "displayName": "Real"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Medidas"
+                    }
+                  },
+                  "Property": "Envíos pronosticados"
+                }
+              },
+              "queryRef": "Medidas.Envíos pronosticados",
+              "nativeQueryRef": "Envíos pronosticados",
+              "displayName": "Pronóstico"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true,
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Detalle por día (entrenamiento, prueba y los 7 días futuros)'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

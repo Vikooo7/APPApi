@@ -38,6 +38,19 @@ a partir de las mismas 27 rutas y 5 zonas de la API.
 | **ML-04** Orden de paradas | ¿En qué orden visitar las paradas? | Heurística | Km ahorrados |
 
 > Ética del caso: las predicciones **orientan**; la decisión final la toma una persona (el operador).
+
+[![Abrir en Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Vikooo7/APPApi/blob/main/ml/RutaLog_ML.ipynb)
+En Colab, la primera celda descarga los datos del repositorio; en la PC no hace nada.
+""")
+
+py("""
+# Solo en Google Colab: descarga el repositorio para tener datos/ y modelos/ al lado del notebook.
+import os, subprocess, sys
+if 'google.colab' in sys.modules and not os.path.isdir('datos'):
+    if not os.path.isdir('/content/APPApi'):
+        subprocess.run(['git', 'clone', '-q', '--depth', '1', 'https://github.com/Vikooo7/APPApi.git', '/content/APPApi'], check=True)
+    os.chdir('/content/APPApi/ml')
+print('Carpeta de trabajo:', os.getcwd())
 """)
 
 py("""
@@ -165,6 +178,9 @@ a las entregas con riesgo alto para que confirmen o cambien el horario.
 **Modelo elegido para la App Admin: regresión logística.** Tiene un recall parecido al Random Forest,
 es explicable (cada coeficiente se entiende) y se puede calcular en la API de Node sin Python:
 se exportan la media y desviación de cada variable, los coeficientes y el umbral.
+
+**Niveles:** la ficha usa alto 0.50 y medio 0.25 (la mitad). Aquí el umbral alto lo elige el F2 con los datos
+y el **medio es la mitad del alto**; por debajo, riesgo bajo. Riesgo medio recibe el aviso del día.
 """)
 
 py("""
@@ -287,6 +303,39 @@ modelo_volumen = {'modelo': 'ML-03 regresión (día de la semana + tendencia + c
                   'coeficientes': coeficientes}
 (MODELOS / 'pronostico-volumen.json').write_text(json.dumps(modelo_volumen, indent=2, ensure_ascii=False), encoding='utf-8')
 print(f'Pronóstico para {manana.date()}:', modelo_volumen['envios_por_zona'], '· couriers sugeridos:', couriers)
+""")
+
+md("""
+### Salida para Power BI: real vs. pronóstico
+
+La tabla `salidas/pronostico_ml.csv` entra a Power BI como una tabla más (`pronostico_ml`). Tiene, por día y zona:
+el volumen **real**, el **pronóstico** y el **conjunto**: `entrenamiento` (semanas con las que aprendió el modelo),
+`prueba` (las 2 últimas semanas, que el modelo no vio: ahí se mide el MAPE) y `futuro` (los 7 días siguientes,
+con el modelo reentrenado con todo el histórico).
+""")
+
+py("""
+SALIDAS = Path('salidas'); SALIDAS.mkdir(exist_ok=True)
+futuro = pd.date_range(manana, periods=7, freq='D')
+filas = []
+for z in zonas + ['total']:
+    reg_e = LinearRegression().fit(variables_volumen(entreno_v.index, vol.index.min()), entreno_v[z])
+    reg_t = LinearRegression().fit(variables_volumen(vol.index, vol.index.min()), vol[z])
+    pred_hist = reg_e.predict(variables_volumen(vol.index, vol.index.min()))
+    for fecha, real, pred in zip(vol.index, vol[z], pred_hist):
+        filas.append({'fecha': fecha.date(), 'zona': z, 'real': int(real), 'pronostico': max(0.0, round(float(pred), 1)),
+                      'conjunto': 'prueba' if fecha >= corte else 'entrenamiento'})
+    for fecha, pred in zip(futuro, reg_t.predict(variables_volumen(futuro, vol.index.min()))):
+        filas.append({'fecha': fecha.date(), 'zona': z, 'real': None, 'pronostico': max(0.0, round(float(pred), 1)),
+                      'conjunto': 'futuro'})
+pronostico_ml = pd.DataFrame(filas)
+pronostico_ml['real'] = pronostico_ml['real'].astype('Int64')
+pronostico_ml.to_csv(SALIDAS / 'pronostico_ml.csv', index=False)
+
+prueba_total = pronostico_ml[(pronostico_ml.zona == 'total') & (pronostico_ml.conjunto == 'prueba')]
+print(f'Exportado salidas/pronostico_ml.csv · {len(pronostico_ml):,} filas · '
+      f'MAPE del total en prueba: {mape(prueba_total.real, prueba_total.pronostico):.1f} %')
+pronostico_ml[(pronostico_ml.zona == 'total') & (pronostico_ml.conjunto == 'futuro')][['fecha', 'pronostico']]
 """)
 
 md("""

@@ -1,0 +1,547 @@
+fecha,zona,real,pronostico,conjunto
+2026-08-24,Lima y Callao,23,26.9,entrenamiento
+2026-08-25,Lima y Callao,24,26.1,entrenamiento
+2026-08-26,Lima y Callao,34,25.1,entrenamiento
+2026-08-27,Lima y Callao,22,24.9,entrenamiento
+2026-08-28,Lima y Callao,28,32.0,entrenamiento
+2026-08-29,Lima y Callao,13,18.8,entrenamiento
+2026-08-30,Lima y Callao,8,10.0,entrenamiento
+2026-08-31,Lima y Callao,32,27.0,entrenamiento
+2026-09-01,Lima y Callao,27,26.2,entrenamiento
+2026-09-02,Lima y Callao,21,25.2,entrenamiento
+2026-09-03,Lima y Callao,20,25.0,entrenamiento
+2026-09-04,Lima y Callao,36,32.1,entrenamiento
+2026-09-05,Lima y Callao,16,18.9,entrenamiento
+2026-09-06,Lima y Callao,13,10.1,entrenamiento
+2026-09-07,Lima y Callao,30,27.2,entrenamiento
+2026-09-08,Lima y Callao,24,26.4,entrenamiento
+2026-09-09,Lima y Callao,20,25.4,entrenamiento
+2026-09-10,Lima y Callao,29,25.2,entrenamiento
+2026-09-11,Lima y Callao,23,32.3,entrenamiento
+2026-09-12,Lima y Callao,21,19.1,entrenamiento
+2026-09-13,Lima y Callao,8,10.3,entrenamiento
+2026-09-14,Lima y Callao,27,27.3,entrenamiento
+2026-09-15,Lima y Callao,34,26.5,entrenamiento
+2026-09-16,Lima y Callao,29,25.5,entrenamiento
+2026-09-17,Lima y Callao,33,25.3,entrenamiento
+2026-09-18,Lima y Callao,38,32.4,entrenamiento
+2026-09-19,Lima y Callao,21,19.3,entrenamiento
+2026-09-20,Lima y Callao,15,10.5,entrenamiento
+2026-09-21,Lima y Callao,30,27.5,entrenamiento
+2026-09-22,Lima y Callao,18,26.7,entrenamiento
+2026-09-23,Lima y Callao,29,25.7,entrenamiento
+2026-09-24,Lima y Callao,30,25.5,entrenamiento
+2026-09-25,Lima y Callao,32,32.6,entrenamiento
+2026-09-26,Lima y Callao,18,19.4,entrenamiento
+2026-09-27,Lima y Callao,8,10.6,entrenamiento
+2026-09-28,Lima y Callao,26,27.7,entrenamiento
+2026-09-29,Lima y Callao,25,26.9,entrenamiento
+2026-09-30,Lima y Callao,24,25.9,entrenamiento
+2026-10-01,Lima y Callao,27,25.7,entrenamiento
+2026-10-02,Lima y Callao,42,32.8,entrenamiento
+2026-10-03,Lima y Callao,23,19.6,entrenamiento
+2026-10-04,Lima y Callao,11,10.8,entrenamiento
+2026-10-05,Lima y Callao,25,27.8,entrenamiento
+2026-10-06,Lima y Callao,34,27.0,entrenamiento
+2026-10-07,Lima y Callao,20,26.0,entrenamiento
+2026-10-08,Lima y Callao,28,25.8,entrenamiento
+2026-10-09,Lima y Callao,28,32.9,entrenamiento
+2026-10-10,Lima y Callao,21,19.7,entrenamiento
+2026-10-11,Lima y Callao,12,10.9,entrenamiento
+2026-10-12,Lima y Callao,25,28.0,entrenamiento
+2026-10-13,Lima y Callao,26,27.2,entrenamiento
+2026-10-14,Lima y Callao,28,26.2,entrenamiento
+2026-10-15,Lima y Callao,19,26.0,entrenamiento
+2026-10-16,Lima y Callao,34,33.1,entrenamiento
+2026-10-17,Lima y Callao,22,19.9,entrenamiento
+2026-10-18,Lima y Callao,10,11.1,entrenamiento
+2026-10-19,Lima y Callao,50,49.3,entrenamiento
+2026-10-20,Lima y Callao,50,48.5,entrenamiento
+2026-10-21,Lima y Callao,53,47.5,entrenamiento
+2026-10-22,Lima y Callao,41,47.3,entrenamiento
+2026-10-23,Lima y Callao,53,54.4,entrenamiento
+2026-10-24,Lima y Callao,20,20.1,entrenamiento
+2026-10-25,Lima y Callao,11,11.3,entrenamiento
+2026-10-26,Lima y Callao,29,28.3,entrenamiento
+2026-10-27,Lima y Callao,27,27.5,entrenamiento
+2026-10-28,Lima y Callao,21,26.5,entrenamiento
+2026-10-29,Lima y Callao,28,26.3,entrenamiento
+2026-10-30,Lima y Callao,34,33.4,entrenamiento
+2026-10-31,Lima y Callao,20,20.2,entrenamiento
+2026-11-01,Lima y Callao,11,11.4,entrenamiento
+2026-11-02,Lima y Callao,28,28.5,prueba
+2026-11-03,Lima y Callao,23,27.7,prueba
+2026-11-04,Lima y Callao,29,26.7,prueba
+2026-11-05,Lima y Callao,30,26.5,prueba
+2026-11-06,Lima y Callao,30,33.6,prueba
+2026-11-07,Lima y Callao,31,20.4,prueba
+2026-11-08,Lima y Callao,14,11.6,prueba
+2026-11-09,Lima y Callao,31,28.6,prueba
+2026-11-10,Lima y Callao,31,27.8,prueba
+2026-11-11,Lima y Callao,25,26.8,prueba
+2026-11-12,Lima y Callao,28,26.6,prueba
+2026-11-13,Lima y Callao,46,33.7,prueba
+2026-11-14,Lima y Callao,13,20.5,prueba
+2026-11-15,Lima y Callao,9,11.7,prueba
+2026-11-16,Lima y Callao,,29.6,futuro
+2026-11-17,Lima y Callao,,28.5,futuro
+2026-11-18,Lima y Callao,,27.7,futuro
+2026-11-19,Lima y Callao,,27.8,futuro
+2026-11-20,Lima y Callao,,35.2,futuro
+2026-11-21,Lima y Callao,,21.5,futuro
+2026-11-22,Lima y Callao,,12.5,futuro
+2026-08-24,Norte,9,10.2,entrenamiento
+2026-08-25,Norte,9,9.2,entrenamiento
+2026-08-26,Norte,11,9.9,entrenamiento
+2026-08-27,Norte,9,9.9,entrenamiento
+2026-08-28,Norte,14,10.8,entrenamiento
+2026-08-29,Norte,9,7.2,entrenamiento
+2026-08-30,Norte,7,2.6,entrenamiento
+2026-08-31,Norte,6,10.4,entrenamiento
+2026-09-01,Norte,10,9.4,entrenamiento
+2026-09-02,Norte,10,10.1,entrenamiento
+2026-09-03,Norte,10,10.1,entrenamiento
+2026-09-04,Norte,11,11.0,entrenamiento
+2026-09-05,Norte,4,7.5,entrenamiento
+2026-09-06,Norte,2,2.9,entrenamiento
+2026-09-07,Norte,9,10.7,entrenamiento
+2026-09-08,Norte,7,9.7,entrenamiento
+2026-09-09,Norte,8,10.4,entrenamiento
+2026-09-10,Norte,10,10.4,entrenamiento
+2026-09-11,Norte,13,11.3,entrenamiento
+2026-09-12,Norte,10,7.7,entrenamiento
+2026-09-13,Norte,4,3.1,entrenamiento
+2026-09-14,Norte,14,10.9,entrenamiento
+2026-09-15,Norte,12,9.9,entrenamiento
+2026-09-16,Norte,12,10.6,entrenamiento
+2026-09-17,Norte,12,10.6,entrenamiento
+2026-09-18,Norte,15,11.5,entrenamiento
+2026-09-19,Norte,7,7.9,entrenamiento
+2026-09-20,Norte,0,3.3,entrenamiento
+2026-09-21,Norte,9,11.1,entrenamiento
+2026-09-22,Norte,6,10.1,entrenamiento
+2026-09-23,Norte,11,10.8,entrenamiento
+2026-09-24,Norte,9,10.8,entrenamiento
+2026-09-25,Norte,7,11.7,entrenamiento
+2026-09-26,Norte,10,8.1,entrenamiento
+2026-09-27,Norte,7,3.5,entrenamiento
+2026-09-28,Norte,11,11.3,entrenamiento
+2026-09-29,Norte,16,10.3,entrenamiento
+2026-09-30,Norte,12,11.0,entrenamiento
+2026-10-01,Norte,13,11.0,entrenamiento
+2026-10-02,Norte,10,11.9,entrenamiento
+2026-10-03,Norte,7,8.3,entrenamiento
+2026-10-04,Norte,1,3.7,entrenamiento
+2026-10-05,Norte,10,11.5,entrenamiento
+2026-10-06,Norte,3,10.5,entrenamiento
+2026-10-07,Norte,13,11.2,entrenamiento
+2026-10-08,Norte,13,11.2,entrenamiento
+2026-10-09,Norte,9,12.1,entrenamiento
+2026-10-10,Norte,10,8.5,entrenamiento
+2026-10-11,Norte,3,3.9,entrenamiento
+2026-10-12,Norte,16,11.7,entrenamiento
+2026-10-13,Norte,16,10.7,entrenamiento
+2026-10-14,Norte,13,11.4,entrenamiento
+2026-10-15,Norte,14,11.4,entrenamiento
+2026-10-16,Norte,11,12.3,entrenamiento
+2026-10-17,Norte,8,8.7,entrenamiento
+2026-10-18,Norte,3,4.1,entrenamiento
+2026-10-19,Norte,19,17.0,entrenamiento
+2026-10-20,Norte,15,16.0,entrenamiento
+2026-10-21,Norte,17,16.7,entrenamiento
+2026-10-22,Norte,15,16.7,entrenamiento
+2026-10-23,Norte,18,17.6,entrenamiento
+2026-10-24,Norte,8,8.9,entrenamiento
+2026-10-25,Norte,0,4.3,entrenamiento
+2026-10-26,Norte,14,12.2,entrenamiento
+2026-10-27,Norte,13,11.2,entrenamiento
+2026-10-28,Norte,7,11.9,entrenamiento
+2026-10-29,Norte,9,11.9,entrenamiento
+2026-10-30,Norte,15,12.8,entrenamiento
+2026-10-31,Norte,9,9.2,entrenamiento
+2026-11-01,Norte,9,4.6,entrenamiento
+2026-11-02,Norte,24,12.4,prueba
+2026-11-03,Norte,5,11.4,prueba
+2026-11-04,Norte,7,12.1,prueba
+2026-11-05,Norte,11,12.1,prueba
+2026-11-06,Norte,16,13.0,prueba
+2026-11-07,Norte,8,9.4,prueba
+2026-11-08,Norte,5,4.8,prueba
+2026-11-09,Norte,11,12.6,prueba
+2026-11-10,Norte,12,11.6,prueba
+2026-11-11,Norte,11,12.3,prueba
+2026-11-12,Norte,12,12.3,prueba
+2026-11-13,Norte,17,13.2,prueba
+2026-11-14,Norte,13,9.6,prueba
+2026-11-15,Norte,1,5.0,prueba
+2026-11-16,Norte,,13.7,futuro
+2026-11-17,Norte,,11.4,futuro
+2026-11-18,Norte,,12.0,futuro
+2026-11-19,Norte,,12.4,futuro
+2026-11-20,Norte,,14.0,futuro
+2026-11-21,Norte,,10.0,futuro
+2026-11-22,Norte,,4.9,futuro
+2026-08-24,Centro,4,8.2,entrenamiento
+2026-08-25,Centro,8,9.8,entrenamiento
+2026-08-26,Centro,8,7.6,entrenamiento
+2026-08-27,Centro,5,9.2,entrenamiento
+2026-08-28,Centro,8,9.0,entrenamiento
+2026-08-29,Centro,6,6.6,entrenamiento
+2026-08-30,Centro,3,3.1,entrenamiento
+2026-08-31,Centro,3,8.3,entrenamiento
+2026-09-01,Centro,12,9.9,entrenamiento
+2026-09-02,Centro,6,7.7,entrenamiento
+2026-09-03,Centro,11,9.3,entrenamiento
+2026-09-04,Centro,11,9.1,entrenamiento
+2026-09-05,Centro,6,6.7,entrenamiento
+2026-09-06,Centro,2,3.2,entrenamiento
+2026-09-07,Centro,9,8.3,entrenamiento
+2026-09-08,Centro,12,9.9,entrenamiento
+2026-09-09,Centro,8,7.7,entrenamiento
+2026-09-10,Centro,13,9.3,entrenamiento
+2026-09-11,Centro,6,9.1,entrenamiento
+2026-09-12,Centro,6,6.7,entrenamiento
+2026-09-13,Centro,4,3.2,entrenamiento
+2026-09-14,Centro,7,8.4,entrenamiento
+2026-09-15,Centro,13,10.0,entrenamiento
+2026-09-16,Centro,8,7.8,entrenamiento
+2026-09-17,Centro,14,9.4,entrenamiento
+2026-09-18,Centro,9,9.2,entrenamiento
+2026-09-19,Centro,11,6.8,entrenamiento
+2026-09-20,Centro,2,3.3,entrenamiento
+2026-09-21,Centro,17,8.5,entrenamiento
+2026-09-22,Centro,11,10.1,entrenamiento
+2026-09-23,Centro,8,7.9,entrenamiento
+2026-09-24,Centro,6,9.5,entrenamiento
+2026-09-25,Centro,14,9.3,entrenamiento
+2026-09-26,Centro,4,6.9,entrenamiento
+2026-09-27,Centro,5,3.4,entrenamiento
+2026-09-28,Centro,14,8.5,entrenamiento
+2026-09-29,Centro,9,10.1,entrenamiento
+2026-09-30,Centro,5,7.9,entrenamiento
+2026-10-01,Centro,11,9.5,entrenamiento
+2026-10-02,Centro,10,9.3,entrenamiento
+2026-10-03,Centro,12,6.9,entrenamiento
+2026-10-04,Centro,2,3.4,entrenamiento
+2026-10-05,Centro,10,8.6,entrenamiento
+2026-10-06,Centro,8,10.2,entrenamiento
+2026-10-07,Centro,9,8.0,entrenamiento
+2026-10-08,Centro,7,9.6,entrenamiento
+2026-10-09,Centro,12,9.4,entrenamiento
+2026-10-10,Centro,6,7.0,entrenamiento
+2026-10-11,Centro,4,3.5,entrenamiento
+2026-10-12,Centro,7,8.6,entrenamiento
+2026-10-13,Centro,8,10.2,entrenamiento
+2026-10-14,Centro,6,8.0,entrenamiento
+2026-10-15,Centro,8,9.6,entrenamiento
+2026-10-16,Centro,5,9.4,entrenamiento
+2026-10-17,Centro,6,7.1,entrenamiento
+2026-10-18,Centro,4,3.6,entrenamiento
+2026-10-19,Centro,15,12.8,entrenamiento
+2026-10-20,Centro,15,14.4,entrenamiento
+2026-10-21,Centro,11,12.2,entrenamiento
+2026-10-22,Centro,12,13.8,entrenamiento
+2026-10-23,Centro,14,13.6,entrenamiento
+2026-10-24,Centro,6,7.1,entrenamiento
+2026-10-25,Centro,2,3.6,entrenamiento
+2026-10-26,Centro,3,8.8,entrenamiento
+2026-10-27,Centro,9,10.4,entrenamiento
+2026-10-28,Centro,14,8.2,entrenamiento
+2026-10-29,Centro,12,9.8,entrenamiento
+2026-10-30,Centro,8,9.6,entrenamiento
+2026-10-31,Centro,6,7.2,entrenamiento
+2026-11-01,Centro,6,3.7,entrenamiento
+2026-11-02,Centro,11,8.8,prueba
+2026-11-03,Centro,11,10.4,prueba
+2026-11-04,Centro,6,8.2,prueba
+2026-11-05,Centro,8,9.8,prueba
+2026-11-06,Centro,14,9.6,prueba
+2026-11-07,Centro,6,7.2,prueba
+2026-11-08,Centro,4,3.7,prueba
+2026-11-09,Centro,15,8.9,prueba
+2026-11-10,Centro,10,10.5,prueba
+2026-11-11,Centro,9,8.3,prueba
+2026-11-12,Centro,8,9.9,prueba
+2026-11-13,Centro,15,9.7,prueba
+2026-11-14,Centro,9,7.3,prueba
+2026-11-15,Centro,5,3.8,prueba
+2026-11-16,Centro,,10.2,futuro
+2026-11-17,Centro,,11.1,futuro
+2026-11-18,Centro,,8.8,futuro
+2026-11-19,Centro,,10.2,futuro
+2026-11-20,Centro,,11.1,futuro
+2026-11-21,Centro,,8.0,futuro
+2026-11-22,Centro,,4.5,futuro
+2026-08-24,Sur,10,11.8,entrenamiento
+2026-08-25,Sur,7,10.2,entrenamiento
+2026-08-26,Sur,10,10.1,entrenamiento
+2026-08-27,Sur,16,8.7,entrenamiento
+2026-08-28,Sur,7,11.0,entrenamiento
+2026-08-29,Sur,7,5.7,entrenamiento
+2026-08-30,Sur,5,3.3,entrenamiento
+2026-08-31,Sur,10,11.9,entrenamiento
+2026-09-01,Sur,10,10.3,entrenamiento
+2026-09-02,Sur,13,10.2,entrenamiento
+2026-09-03,Sur,11,8.8,entrenamiento
+2026-09-04,Sur,12,11.1,entrenamiento
+2026-09-05,Sur,2,5.8,entrenamiento
+2026-09-06,Sur,4,3.4,entrenamiento
+2026-09-07,Sur,9,12.1,entrenamiento
+2026-09-08,Sur,19,10.5,entrenamiento
+2026-09-09,Sur,8,10.4,entrenamiento
+2026-09-10,Sur,13,9.0,entrenamiento
+2026-09-11,Sur,17,11.3,entrenamiento
+2026-09-12,Sur,10,6.0,entrenamiento
+2026-09-13,Sur,4,3.6,entrenamiento
+2026-09-14,Sur,12,12.3,entrenamiento
+2026-09-15,Sur,7,10.7,entrenamiento
+2026-09-16,Sur,3,10.6,entrenamiento
+2026-09-17,Sur,5,9.2,entrenamiento
+2026-09-18,Sur,12,11.5,entrenamiento
+2026-09-19,Sur,5,6.2,entrenamiento
+2026-09-20,Sur,4,3.8,entrenamiento
+2026-09-21,Sur,14,12.4,entrenamiento
+2026-09-22,Sur,11,10.8,entrenamiento
+2026-09-23,Sur,11,10.7,entrenamiento
+2026-09-24,Sur,13,9.3,entrenamiento
+2026-09-25,Sur,8,11.6,entrenamiento
+2026-09-26,Sur,3,6.3,entrenamiento
+2026-09-27,Sur,2,3.9,entrenamiento
+2026-09-28,Sur,12,12.6,entrenamiento
+2026-09-29,Sur,6,11.0,entrenamiento
+2026-09-30,Sur,6,10.9,entrenamiento
+2026-10-01,Sur,7,9.5,entrenamiento
+2026-10-02,Sur,12,11.8,entrenamiento
+2026-10-03,Sur,7,6.5,entrenamiento
+2026-10-04,Sur,2,4.1,entrenamiento
+2026-10-05,Sur,12,12.8,entrenamiento
+2026-10-06,Sur,11,11.2,entrenamiento
+2026-10-07,Sur,11,11.1,entrenamiento
+2026-10-08,Sur,9,9.7,entrenamiento
+2026-10-09,Sur,9,12.0,entrenamiento
+2026-10-10,Sur,10,6.6,entrenamiento
+2026-10-11,Sur,5,4.2,entrenamiento
+2026-10-12,Sur,18,12.9,entrenamiento
+2026-10-13,Sur,12,11.3,entrenamiento
+2026-10-14,Sur,23,11.2,entrenamiento
+2026-10-15,Sur,8,9.8,entrenamiento
+2026-10-16,Sur,12,12.1,entrenamiento
+2026-10-17,Sur,4,6.8,entrenamiento
+2026-10-18,Sur,8,4.4,entrenamiento
+2026-10-19,Sur,21,23.0,entrenamiento
+2026-10-20,Sur,21,21.4,entrenamiento
+2026-10-21,Sur,24,21.3,entrenamiento
+2026-10-22,Sur,17,19.9,entrenamiento
+2026-10-23,Sur,25,22.2,entrenamiento
+2026-10-24,Sur,10,7.0,entrenamiento
+2026-10-25,Sur,3,4.6,entrenamiento
+2026-10-26,Sur,17,13.2,entrenamiento
+2026-10-27,Sur,15,11.6,entrenamiento
+2026-10-28,Sur,9,11.5,entrenamiento
+2026-10-29,Sur,5,10.1,entrenamiento
+2026-10-30,Sur,13,12.4,entrenamiento
+2026-10-31,Sur,6,7.1,entrenamiento
+2026-11-01,Sur,3,4.7,entrenamiento
+2026-11-02,Sur,10,13.4,prueba
+2026-11-03,Sur,14,11.8,prueba
+2026-11-04,Sur,13,11.7,prueba
+2026-11-05,Sur,15,10.3,prueba
+2026-11-06,Sur,16,12.6,prueba
+2026-11-07,Sur,9,7.3,prueba
+2026-11-08,Sur,6,4.9,prueba
+2026-11-09,Sur,18,13.6,prueba
+2026-11-10,Sur,11,12.0,prueba
+2026-11-11,Sur,6,11.9,prueba
+2026-11-12,Sur,7,10.5,prueba
+2026-11-13,Sur,28,12.8,prueba
+2026-11-14,Sur,8,7.5,prueba
+2026-11-15,Sur,5,5.1,prueba
+2026-11-16,Sur,,14.6,futuro
+2026-11-17,Sur,,13.0,futuro
+2026-11-18,Sur,,12.4,futuro
+2026-11-19,Sur,,11.5,futuro
+2026-11-20,Sur,,15.3,futuro
+2026-11-21,Sur,,8.5,futuro
+2026-11-22,Sur,,6.0,futuro
+2026-08-24,Oriente,16,8.7,entrenamiento
+2026-08-25,Oriente,6,5.9,entrenamiento
+2026-08-26,Oriente,6,9.1,entrenamiento
+2026-08-27,Oriente,7,7.5,entrenamiento
+2026-08-28,Oriente,7,7.0,entrenamiento
+2026-08-29,Oriente,4,5.9,entrenamiento
+2026-08-30,Oriente,3,2.9,entrenamiento
+2026-08-31,Oriente,4,8.6,entrenamiento
+2026-09-01,Oriente,3,5.8,entrenamiento
+2026-09-02,Oriente,8,9.0,entrenamiento
+2026-09-03,Oriente,4,7.4,entrenamiento
+2026-09-04,Oriente,7,6.9,entrenamiento
+2026-09-05,Oriente,8,5.9,entrenamiento
+2026-09-06,Oriente,2,2.9,entrenamiento
+2026-09-07,Oriente,7,8.6,entrenamiento
+2026-09-08,Oriente,3,5.8,entrenamiento
+2026-09-09,Oriente,11,9.0,entrenamiento
+2026-09-10,Oriente,11,7.4,entrenamiento
+2026-09-11,Oriente,8,6.9,entrenamiento
+2026-09-12,Oriente,6,5.8,entrenamiento
+2026-09-13,Oriente,2,2.8,entrenamiento
+2026-09-14,Oriente,10,8.5,entrenamiento
+2026-09-15,Oriente,6,5.7,entrenamiento
+2026-09-16,Oriente,11,8.9,entrenamiento
+2026-09-17,Oriente,9,7.3,entrenamiento
+2026-09-18,Oriente,5,6.8,entrenamiento
+2026-09-19,Oriente,8,5.8,entrenamiento
+2026-09-20,Oriente,5,2.8,entrenamiento
+2026-09-21,Oriente,13,8.5,entrenamiento
+2026-09-22,Oriente,6,5.7,entrenamiento
+2026-09-23,Oriente,4,8.9,entrenamiento
+2026-09-24,Oriente,5,7.3,entrenamiento
+2026-09-25,Oriente,9,6.8,entrenamiento
+2026-09-26,Oriente,8,5.7,entrenamiento
+2026-09-27,Oriente,1,2.7,entrenamiento
+2026-09-28,Oriente,6,8.4,entrenamiento
+2026-09-29,Oriente,7,5.6,entrenamiento
+2026-09-30,Oriente,5,8.8,entrenamiento
+2026-10-01,Oriente,4,7.2,entrenamiento
+2026-10-02,Oriente,5,6.7,entrenamiento
+2026-10-03,Oriente,3,5.7,entrenamiento
+2026-10-04,Oriente,2,2.7,entrenamiento
+2026-10-05,Oriente,10,8.4,entrenamiento
+2026-10-06,Oriente,4,5.6,entrenamiento
+2026-10-07,Oriente,16,8.8,entrenamiento
+2026-10-08,Oriente,7,7.2,entrenamiento
+2026-10-09,Oriente,8,6.7,entrenamiento
+2026-10-10,Oriente,9,5.6,entrenamiento
+2026-10-11,Oriente,5,2.6,entrenamiento
+2026-10-12,Oriente,11,8.4,entrenamiento
+2026-10-13,Oriente,10,5.6,entrenamiento
+2026-10-14,Oriente,12,8.8,entrenamiento
+2026-10-15,Oriente,11,7.2,entrenamiento
+2026-10-16,Oriente,4,6.7,entrenamiento
+2026-10-17,Oriente,2,5.6,entrenamiento
+2026-10-18,Oriente,3,2.6,entrenamiento
+2026-10-19,Oriente,9,12.7,entrenamiento
+2026-10-20,Oriente,12,9.9,entrenamiento
+2026-10-21,Oriente,12,13.1,entrenamiento
+2026-10-22,Oriente,11,11.5,entrenamiento
+2026-10-23,Oriente,14,11.0,entrenamiento
+2026-10-24,Oriente,2,5.5,entrenamiento
+2026-10-25,Oriente,2,2.5,entrenamiento
+2026-10-26,Oriente,3,8.3,entrenamiento
+2026-10-27,Oriente,4,5.5,entrenamiento
+2026-10-28,Oriente,8,8.7,entrenamiento
+2026-10-29,Oriente,8,7.1,entrenamiento
+2026-10-30,Oriente,5,6.6,entrenamiento
+2026-10-31,Oriente,7,5.5,entrenamiento
+2026-11-01,Oriente,2,2.5,entrenamiento
+2026-11-02,Oriente,4,8.2,prueba
+2026-11-03,Oriente,8,5.4,prueba
+2026-11-04,Oriente,10,8.6,prueba
+2026-11-05,Oriente,5,7.0,prueba
+2026-11-06,Oriente,7,6.5,prueba
+2026-11-07,Oriente,5,5.5,prueba
+2026-11-08,Oriente,8,2.5,prueba
+2026-11-09,Oriente,13,8.2,prueba
+2026-11-10,Oriente,6,5.4,prueba
+2026-11-11,Oriente,11,8.6,prueba
+2026-11-12,Oriente,5,7.0,prueba
+2026-11-13,Oriente,15,6.5,prueba
+2026-11-14,Oriente,6,5.4,prueba
+2026-11-15,Oriente,5,2.4,prueba
+2026-11-16,Oriente,,9.0,futuro
+2026-11-17,Oriente,,6.4,futuro
+2026-11-18,Oriente,,9.7,futuro
+2026-11-19,Oriente,,7.4,futuro
+2026-11-20,Oriente,,8.0,futuro
+2026-11-21,Oriente,,6.1,futuro
+2026-11-22,Oriente,,3.8,futuro
+2026-08-24,total,62,65.7,entrenamiento
+2026-08-25,total,54,61.1,entrenamiento
+2026-08-26,total,69,61.7,entrenamiento
+2026-08-27,total,59,60.1,entrenamiento
+2026-08-28,total,64,69.7,entrenamiento
+2026-08-29,total,39,44.2,entrenamiento
+2026-08-30,total,26,21.9,entrenamiento
+2026-08-31,total,55,66.3,entrenamiento
+2026-09-01,total,62,61.7,entrenamiento
+2026-09-02,total,58,62.3,entrenamiento
+2026-09-03,total,56,60.7,entrenamiento
+2026-09-04,total,77,70.3,entrenamiento
+2026-09-05,total,36,44.8,entrenamiento
+2026-09-06,total,23,22.5,entrenamiento
+2026-09-07,total,64,66.9,entrenamiento
+2026-09-08,total,65,62.3,entrenamiento
+2026-09-09,total,55,62.9,entrenamiento
+2026-09-10,total,76,61.3,entrenamiento
+2026-09-11,total,67,70.9,entrenamiento
+2026-09-12,total,53,45.3,entrenamiento
+2026-09-13,total,22,23.0,entrenamiento
+2026-09-14,total,70,67.4,entrenamiento
+2026-09-15,total,72,62.8,entrenamiento
+2026-09-16,total,63,63.4,entrenamiento
+2026-09-17,total,73,61.8,entrenamiento
+2026-09-18,total,79,71.4,entrenamiento
+2026-09-19,total,52,45.9,entrenamiento
+2026-09-20,total,26,23.6,entrenamiento
+2026-09-21,total,83,68.0,entrenamiento
+2026-09-22,total,52,63.4,entrenamiento
+2026-09-23,total,63,64.0,entrenamiento
+2026-09-24,total,63,62.4,entrenamiento
+2026-09-25,total,70,72.0,entrenamiento
+2026-09-26,total,43,46.4,entrenamiento
+2026-09-27,total,23,24.1,entrenamiento
+2026-09-28,total,69,68.5,entrenamiento
+2026-09-29,total,63,63.9,entrenamiento
+2026-09-30,total,52,64.5,entrenamiento
+2026-10-01,total,62,62.9,entrenamiento
+2026-10-02,total,79,72.5,entrenamiento
+2026-10-03,total,52,47.0,entrenamiento
+2026-10-04,total,18,24.7,entrenamiento
+2026-10-05,total,67,69.1,entrenamiento
+2026-10-06,total,60,64.5,entrenamiento
+2026-10-07,total,69,65.1,entrenamiento
+2026-10-08,total,64,63.5,entrenamiento
+2026-10-09,total,66,73.1,entrenamiento
+2026-10-10,total,56,47.5,entrenamiento
+2026-10-11,total,29,25.2,entrenamiento
+2026-10-12,total,77,69.6,entrenamiento
+2026-10-13,total,72,65.0,entrenamiento
+2026-10-14,total,82,65.6,entrenamiento
+2026-10-15,total,60,64.0,entrenamiento
+2026-10-16,total,66,73.6,entrenamiento
+2026-10-17,total,42,48.1,entrenamiento
+2026-10-18,total,28,25.8,entrenamiento
+2026-10-19,total,114,114.8,entrenamiento
+2026-10-20,total,113,110.2,entrenamiento
+2026-10-21,total,117,110.8,entrenamiento
+2026-10-22,total,96,109.2,entrenamiento
+2026-10-23,total,124,118.8,entrenamiento
+2026-10-24,total,46,48.6,entrenamiento
+2026-10-25,total,18,26.3,entrenamiento
+2026-10-26,total,66,70.7,entrenamiento
+2026-10-27,total,68,66.1,entrenamiento
+2026-10-28,total,59,66.7,entrenamiento
+2026-10-29,total,62,65.1,entrenamiento
+2026-10-30,total,75,74.7,entrenamiento
+2026-10-31,total,48,49.2,entrenamiento
+2026-11-01,total,31,26.9,entrenamiento
+2026-11-02,total,77,71.3,prueba
+2026-11-03,total,61,66.7,prueba
+2026-11-04,total,65,67.3,prueba
+2026-11-05,total,69,65.7,prueba
+2026-11-06,total,83,75.3,prueba
+2026-11-07,total,59,49.7,prueba
+2026-11-08,total,37,27.4,prueba
+2026-11-09,total,88,71.8,prueba
+2026-11-10,total,70,67.2,prueba
+2026-11-11,total,62,67.8,prueba
+2026-11-12,total,60,66.2,prueba
+2026-11-13,total,121,75.8,prueba
+2026-11-14,total,49,50.3,prueba
+2026-11-15,total,25,28.0,prueba
+2026-11-16,total,,77.1,futuro
+2026-11-17,total,,70.4,futuro
+2026-11-18,total,,70.6,futuro
+2026-11-19,total,,69.4,futuro
+2026-11-20,total,,83.7,futuro
+2026-11-21,total,,54.2,futuro
+2026-11-22,total,,31.8,futuro

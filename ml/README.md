@@ -4,7 +4,7 @@ Todo con **datos simulados** (como indica la ficha). Se reproduce siempre igual:
 
 | Archivo | Qué es |
 |---|---|
-| `generar-historico.js` | Genera 12 semanas de histórico simulado (≈5,300 envíos, ≈5,800 intentos) con las 27 rutas y 5 zonas de la API |
+| `generar-historico.js` | Genera 12 semanas de histórico simulado (≈5,300 envíos, ≈5,600 intentos) con las 27 rutas y 5 zonas de la API |
 | `datos/envios.csv` | Un envío por fila: ruta, zona, peso, contraentrega, courier, horas de entrega, a tiempo, intentos |
 | `datos/intentos.csv` | Un intento de entrega por fila: franja, zona, contraentrega, monto, intentos previos, historial del destinatario, confirmación, resultado y motivo |
 | `datos/volumen_diario.csv` | Envíos por día y por zona |
@@ -12,6 +12,9 @@ Todo con **datos simulados** (como indica la ficha). Se reproduce siempre igual:
 | `RutaLog_ML.ipynb` | El notebook ya ejecutado: ML-01, ML-02, ML-03 y la explicación de ML-04 |
 | `construir_notebook.py` | Arma y ejecuta el notebook desde cero |
 | `modelos/*.json` | Lo que usa la API: coeficientes de ML-01, horas por ruta de ML-02, pronóstico de ML-03 |
+| `salidas/pronostico_ml.csv` | Real vs. pronóstico de ML-03 por día y zona (entrenamiento, prueba y 7 días futuros): entra a Power BI |
+| `AGENTE-COLAB.md` | Cómo usar Colab + Data Science Agent con criterio: demo guiada, errores típicos y valores de control |
+| `evidencia/RutaLog_ML01_DataScienceAgent.ipynb` | La demo hecha en Colab con el Data Science Agent (25/11/2026), con sus resultados |
 
 ## Resultados (semanas 10 a 12 como prueba)
 
@@ -32,6 +35,12 @@ Todo con **datos simulados** (como indica la ficha). Se reproduce siempre igual:
 | ML-04 | Ruta del día | App Courier: paradas ordenadas y km ahorrados |
 
 La API aplica los modelos con los archivos de `modelos/` (sin Python): `src/ml/riesgo.js` y `src/ml/pronosticos.js`.
+
+## Cómo abrirlo en Google Colab
+
+[![Abrir en Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Vikooo7/APPApi/blob/main/ml/RutaLog_ML.ipynb)
+
+Clic en el botón y luego **Entorno de ejecución → Ejecutar todas**: la primera celda descarga los datos del repositorio. Detalles y la demo con el Data Science Agent en [`AGENTE-COLAB.md`](AGENTE-COLAB.md).
 
 ## Cómo abrirlo en tu PC
 

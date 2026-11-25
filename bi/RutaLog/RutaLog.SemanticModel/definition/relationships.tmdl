@@ -51,3 +51,7 @@ relationship 47b918ad-3704-5406-bdfe-ff4df85b5358
 	fromColumn: fact_recaudo.remitente_key
 	toColumn: dim_remitente.remitente_key
 
+relationship 7e3a013b-ae16-5b1a-8a48-55fdf837465e
+	fromColumn: pronostico_ml.zona_key
+	toColumn: dim_zona.zona_key
+

@@ -211,6 +211,38 @@ table Medidas
 		displayFolder: Comparación semanal
 		lineageTag: 8c9af6fd-5a01-5546-80f9-66de25b55837
 
+	measure 'Envíos reales' = SUM(pronostico_ml[real])
+		formatString: #,##0
+		displayFolder: Pronóstico ML-03
+		lineageTag: 7ce1081e-b86a-54a9-8358-3006ed625c4f
+
+	measure 'Envíos pronosticados' = SUM(pronostico_ml[pronostico])
+		formatString: #,##0.0
+		displayFolder: Pronóstico ML-03
+		lineageTag: 7697bb9a-1265-5913-b3f2-5ce71ca95e69
+
+	measure 'Pronóstico próximos 7 días' = CALCULATE([Envíos pronosticados], pronostico_ml[conjunto] = "futuro")
+		formatString: #,##0
+		displayFolder: Pronóstico ML-03
+		lineageTag: dc64e366-e93a-5e92-a9f2-c6e9148977fe
+
+	measure 'Couriers sugeridos (máx. día)' =
+			VAR dias = CALCULATETABLE(VALUES(pronostico_ml[fecha]), pronostico_ml[conjunto] = "futuro")
+			RETURN MAXX(dias, CALCULATE(SUMX(VALUES(pronostico_ml[zona_key]), ROUNDUP(CALCULATE(SUM(pronostico_ml[pronostico])) / 30, 0)), pronostico_ml[conjunto] = "futuro"))
+		formatString: #,##0
+		displayFolder: Pronóstico ML-03
+		lineageTag: 971ce159-6f88-5850-9a6b-2fad43392ef0
+
+	measure 'MAPE prueba' =
+			VAR dias = CALCULATETABLE(VALUES(pronostico_ml[fecha]), pronostico_ml[conjunto] = "prueba")
+			RETURN AVERAGEX(dias,
+			    VAR r = CALCULATE(SUM(pronostico_ml[real]), pronostico_ml[conjunto] = "prueba")
+			    VAR p = CALCULATE(SUM(pronostico_ml[pronostico]), pronostico_ml[conjunto] = "prueba")
+			    RETURN IF(r > 0, ABS(r - p) / r))
+		formatString: 0.0%
+		displayFolder: Pronóstico ML-03
+		lineageTag: 6fcf6e67-c3d6-5dc5-9ce1-8e2e2422c098
+
 	column Columna
 		dataType: string
 		isHidden

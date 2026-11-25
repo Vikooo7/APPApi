@@ -1,9 +1,10 @@
 """Arma el tablero de Power BI de RutaLog Perú (fase BI de la ficha) a partir del histórico simulado.
 
 1. Modelo estrella en CSV (bi/datos/): fact_envio, fact_intento, fact_recaudo y las dimensiones
-   dim_fecha, dim_franja, dim_ruta, dim_zona, dim_courier, dim_remitente y dim_motivo_falla.
+   dim_fecha, dim_franja, dim_ruta, dim_zona, dim_courier, dim_remitente y dim_motivo_falla; más pronostico_ml,
+   la salida del notebook de ML (ml/salidas/pronostico_ml.csv).
 2. Proyecto de Power BI Desktop (bi/RutaLog/RutaLog.pbip): modelo semántico en TMDL (tablas, relaciones
-   y medidas DAX) y reporte en PBIR (4 páginas). Se abre con doble clic en RutaLog.pbip.
+   y medidas DAX) y reporte en PBIR (5 páginas). Se abre con doble clic en RutaLog.pbip.
 
 Uso, desde V:\\MIAPPapi:  ml\\.venv\\Scripts\\python bi\\construir_bi.py
 """
@@ -154,10 +155,27 @@ def construir_datos():
         'dias_hasta_liquidar': recaudo.dias_hasta_liquidar,
     })
 
+    # Salida del notebook de ML (ML-03): real vs. pronóstico por día y zona. Va sin relación con dim_fecha
+    # porque incluye los 7 días futuros; se filtra por zona con dim_zona.
+    archivo_pronostico = ML.parent / 'salidas' / 'pronostico_ml.csv'
+    if not archivo_pronostico.exists():
+        raise SystemExit('Falta ml/salidas/pronostico_ml.csv: ejecuta primero ml/construir_notebook.py (o el notebook en Colab).')
+    pron = pd.read_csv(archivo_pronostico)
+    pron = pron[pron.zona != 'total']  # el total se obtiene sumando las zonas
+    pronostico_ml = pd.DataFrame({
+        'fecha_key': clave_fecha(pron.fecha),
+        'fecha': pron.fecha,
+        'zona_key': pron.zona.map(zona_key),
+        'real': pron.real.astype('Int64'),
+        'pronostico': pron.pronostico,
+        'conjunto': pron.conjunto,
+    })
+
     tablas = {
         'dim_fecha': dim_fecha, 'dim_zona': dim_zona, 'dim_ruta': rutas, 'dim_courier': dim_courier,
         'dim_remitente': dim_remitente, 'dim_franja': dim_franja, 'dim_motivo_falla': dim_motivo,
         'fact_envio': fact_envio, 'fact_intento': fact_intento, 'fact_recaudo': fact_recaudo,
+        'pronostico_ml': pronostico_ml,
     }
     for nombre, df in tablas.items():
         df.to_csv(DATOS / f'{nombre}.csv', index=False, encoding='utf-8')
@@ -218,6 +236,9 @@ COLUMNAS = {
                      ('fecha_cobro_key', 'int', 'none', None, True), ('fecha_liquidacion_key', 'int', 'none', None, True),
                      ('recaudado', 'num', 'sum', None, False), ('costo_envio', 'num', 'sum', None, False),
                      ('neto', 'num', 'sum', None, False), ('dias_hasta_liquidar', 'num', 'average', None, False)],
+    'pronostico_ml': [('fecha_key', 'int', 'none', None, True), ('fecha', 'fecha', 'none', None, False),
+                      ('zona_key', 'int', 'none', None, True), ('real', 'int', 'sum', None, False),
+                      ('pronostico', 'num', 'sum', None, False), ('conjunto', 'txt', 'none', None, False)],
 }
 
 RELACIONES = [  # (desde, hacia, activa)
@@ -230,6 +251,7 @@ RELACIONES = [  # (desde, hacia, activa)
     ('fact_recaudo.fecha_cobro_key', 'dim_fecha.fecha_key', True),
     ('fact_recaudo.fecha_liquidacion_key', 'dim_fecha.fecha_key', False),
     ('fact_recaudo.remitente_key', 'dim_remitente.remitente_key', True),
+    ('pronostico_ml.zona_key', 'dim_zona.zona_key', True),
 ]
 
 PCT, NUM1, NUM0, SOLES, PP, VARPCT = '0.0%', '#,##0.0', '#,##0', '#,##0.00', '+0.0;-0.0;0.0', '+0.0%;-0.0%;0.0%'
@@ -253,6 +275,21 @@ MEDIDAS = [
     ('Días hasta liquidar', 'AVERAGE(fact_recaudo[dias_hasta_liquidar])', NUM1, 'Recaudo'),
     # Comparación semanal (RF-O05): la última semana con entregas en el filtro frente a la anterior.
     ('Semana actual', 'CALCULATE(MAX(dim_fecha[semana]), fact_intento)', '0', 'Comparación semanal'),
+    # ML-03 (tabla pronostico_ml que exporta el notebook): real vs. pronóstico y el error en las semanas de prueba.
+    ('Envíos reales', 'SUM(pronostico_ml[real])', NUM0, 'Pronóstico ML-03'),
+    ('Envíos pronosticados', 'SUM(pronostico_ml[pronostico])', NUM1, 'Pronóstico ML-03'),
+    ('Pronóstico próximos 7 días', 'CALCULATE([Envíos pronosticados], pronostico_ml[conjunto] = "futuro")', NUM0,
+     'Pronóstico ML-03'),
+    ('Couriers sugeridos (máx. día)',
+     'VAR dias = CALCULATETABLE(VALUES(pronostico_ml[fecha]), pronostico_ml[conjunto] = "futuro")\n'
+     'RETURN MAXX(dias, CALCULATE(SUMX(VALUES(pronostico_ml[zona_key]), ROUNDUP(CALCULATE(SUM(pronostico_ml[pronostico])) / 30, 0)), '
+     'pronostico_ml[conjunto] = "futuro"))', NUM0, 'Pronóstico ML-03'),
+    ('MAPE prueba',
+     'VAR dias = CALCULATETABLE(VALUES(pronostico_ml[fecha]), pronostico_ml[conjunto] = "prueba")\n'
+     'RETURN AVERAGEX(dias,\n'
+     '    VAR r = CALCULATE(SUM(pronostico_ml[real]), pronostico_ml[conjunto] = "prueba")\n'
+     '    VAR p = CALCULATE(SUM(pronostico_ml[pronostico]), pronostico_ml[conjunto] = "prueba")\n'
+     '    RETURN IF(r > 0, ABS(r - p) / r))', PCT, 'Pronóstico ML-03'),
 ]
 # (medida base, formato, cómo se compara: pp = puntos porcentuales, pct = % de cambio, abs = diferencia)
 KPI_SEMANALES = [('% A tiempo', PCT, 'pp'), ('% Fallidas', PCT, 'pp'), ('Km por entrega', NUM1, 'pct'),
@@ -507,8 +544,26 @@ def paginas():
                titulo='Días hasta liquidar según el día del cobro (se liquida martes y viernes)',
                orden_asc=col('dim_fecha', 'dia'), z=3),
     ]
+    fecha_pron = col('pronostico_ml', 'fecha')
+    pronostico = [
+        visual('filtroZonaPron', 'slicer', 20, 10, 300, 52, {'Values': [col('dim_zona', 'zona')]}, z=0),
+        visual('mapePrueba', 'card', 340, 10, 300, 110, {'Values': [(med('MAPE prueba'), 'Error (MAPE) en las 2 semanas de prueba')]},
+               z=1),
+        visual('proximos7', 'card', 650, 10, 300, 110, {'Values': [(med('Pronóstico próximos 7 días'), 'Envíos esperados en 7 días')]},
+               z=2),
+        visual('couriers', 'card', 960, 10, 300, 110,
+               {'Values': [(med('Couriers sugeridos (máx. día)'), 'Couriers a programar (día más cargado)')]}, z=3),
+        visual('realVsPronostico', 'lineChart', 20, 130, 1240, 340,
+               {'Category': [(fecha_pron, 'Fecha')], 'Y': [(med('Envíos reales'), 'Real'), (med('Envíos pronosticados'), 'Pronóstico')]},
+               titulo='Envíos por día: real vs. pronóstico (ML-03)', orden_asc=fecha_pron, z=4),
+        visual('tablaPronostico', 'tableEx', 20, 480, 1240, 230,
+               {'Values': [(fecha_pron, 'Fecha'), (col('pronostico_ml', 'conjunto'), 'Conjunto'),
+                           (med('Envíos reales'), 'Real'), (med('Envíos pronosticados'), 'Pronóstico')]},
+               titulo='Detalle por día (entrenamiento, prueba y los 7 días futuros)', z=5),
+    ]
     return [('resumen', 'Resumen semanal', resumen), ('zonas', 'Zonas y couriers', zonas),
-            ('fallidas', 'Entregas fallidas', fallidas), ('recaudo', 'Remitentes y recaudo', recaudo)]
+            ('fallidas', 'Entregas fallidas', fallidas), ('recaudo', 'Remitentes y recaudo', recaudo),
+            ('pronostico', 'Pronóstico (ML-03)', pronostico)]
 
 
 def construir_reporte():
@@ -553,5 +608,6 @@ if __name__ == '__main__':
     construir_reporte()
     construir_pbip()
     print('Modelo estrella:', ', '.join(f'{n} ({len(df):,})' for n, df in tablas.items()))
-    print(f'{len(MEDIDAS)} medidas DAX · {len(RELACIONES)} relaciones · {sum(len(p[2]) for p in paginas())} visuales en 4 páginas')
+    print(f'{len(MEDIDAS)} medidas DAX · {len(RELACIONES)} relaciones · '
+          f'{sum(len(p[2]) for p in paginas())} visuales en {len(paginas())} páginas')
     print('Abrir:', PROYECTO / f'{NOMBRE}.pbip')

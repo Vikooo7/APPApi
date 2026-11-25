@@ -6,7 +6,7 @@ model Model
 		legacyRedirects
 		returnErrorValuesAsNull
 
-annotation PBI_QueryOrder = ["CarpetaDatos", "dim_fecha", "dim_zona", "dim_ruta", "dim_courier", "dim_remitente", "dim_franja", "dim_motivo_falla", "fact_envio", "fact_intento", "fact_recaudo", "Medidas"]
+annotation PBI_QueryOrder = ["CarpetaDatos", "dim_fecha", "dim_zona", "dim_ruta", "dim_courier", "dim_remitente", "dim_franja", "dim_motivo_falla", "fact_envio", "fact_intento", "fact_recaudo", "pronostico_ml", "Medidas"]
 
 annotation __PBI_TimeIntelligenceEnabled = 0
 
@@ -23,6 +23,7 @@ ref table fact_envio
 ref table fact_intento
 ref table fact_recaudo
 ref table Medidas
+ref table pronostico_ml
 
 ref cultureInfo en-US
 

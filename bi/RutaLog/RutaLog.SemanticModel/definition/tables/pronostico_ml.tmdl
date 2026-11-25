@@ -1,0 +1,73 @@
+table pronostico_ml
+	lineageTag: e17f8035-cfa6-5488-b264-31150ecae7d3
+
+	column fecha_key
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 47355ba3-e6bc-5f1f-b278-86b7108c0c29
+		summarizeBy: none
+		sourceColumn: fecha_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column fecha
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: ce5b0bf4-05d6-53f6-9f27-a1c4e7295884
+		summarizeBy: none
+		sourceColumn: fecha
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column zona_key
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: d9022675-96dc-51dd-a07e-fe0e2f2c74c2
+		summarizeBy: none
+		sourceColumn: zona_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column real
+		dataType: int64
+		formatString: 0
+		lineageTag: 111e555e-02a3-5905-a1c7-73caba2adaf5
+		summarizeBy: sum
+		sourceColumn: real
+
+		annotation SummarizationSetBy = Automatic
+
+	column pronostico
+		dataType: double
+		formatString: #,##0.00
+		lineageTag: 891b13f9-3032-5f91-99c3-0b0fa26f4afc
+		summarizeBy: sum
+		sourceColumn: pronostico
+
+		annotation SummarizationSetBy = Automatic
+
+	column conjunto
+		dataType: string
+		lineageTag: 06ddbd37-f676-5b16-9261-cf5cabb2b030
+		summarizeBy: none
+		sourceColumn: conjunto
+
+		annotation SummarizationSetBy = Automatic
+
+	partition pronostico_ml = m
+		mode: import
+		source =
+				let
+				    Origen = Csv.Document(File.Contents(CarpetaDatos & "pronostico_ml.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Encabezados = Table.PromoteHeaders(Origen, [PromoteAllScalars = true]),
+				    SinVacios = Table.TransformColumns(Encabezados, {}, each if _ = "" then null else _),
+				    Tipos = Table.TransformColumnTypes(SinVacios, {{"fecha_key", Int64.Type}, {"fecha", type date}, {"zona_key", Int64.Type}, {"real", Int64.Type}, {"pronostico", type number}, {"conjunto", type text}}, "en-US")
+				in
+				    Tipos
+
+	annotation PBI_ResultType = Table
+

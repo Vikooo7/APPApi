@@ -1,0 +1,8 @@
+# Lo que los agentes de IA no deben leer. Misma sintaxis que .gitignore.
+.env
+.env.*
+.vercel/
+*.pem
+*-firebase-adminsdk-*.json
+node_modules/
+ml/.venv/
