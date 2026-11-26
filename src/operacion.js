@@ -30,7 +30,7 @@ rutasOperacion.get('/couriers', requiereSesion, soloOperacion, async (req, res, 
               COUNT(e.id) FILTER (WHERE e.estado <> ALL($1::text[]))::int AS activos
        FROM usuarios u
        LEFT JOIN envios e ON e.courier_id = u.id AND NOT e.eliminado
-       WHERE u.rol = 'courier'
+       WHERE u.rol = 'courier' AND u.activo
        GROUP BY u.id
        ORDER BY u.zona, u.nombre`,
       [ESTADOS_CERRADOS]

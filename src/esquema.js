@@ -386,6 +386,16 @@ const MIGRACIONES = [
       'CREATE INDEX IF NOT EXISTS dispositivos_usuario_idx ON dispositivos (usuario_id, app)'
     ],
     datos: async () => {}
+  },
+  {
+    version: 9,
+    nombre: 'Personal: alta y baja de couriers, operadores y administradores desde la App Admin',
+    pasos: [
+      'ALTER TABLE usuarios ADD COLUMN IF NOT EXISTS activo BOOLEAN NOT NULL DEFAULT TRUE',
+      'ALTER TABLE usuarios ADD COLUMN IF NOT EXISTS alta_en TIMESTAMPTZ',
+      'ALTER TABLE usuarios ADD COLUMN IF NOT EXISTS baja_en TIMESTAMPTZ'
+    ],
+    datos: async () => {}
   }
 ];
 
@@ -582,6 +592,7 @@ function asegurarEsquema() {
 
 module.exports = {
   asegurarEsquema,
+  ZONAS,
   generarGuia,
   ENVIOS,
   ENVIOS_ADICIONALES,

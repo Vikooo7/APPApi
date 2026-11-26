@@ -12,6 +12,7 @@ const { rutasPagos } = require('./pagos');
 const { rutasMl } = require('./ml/rutas');
 const { rutasTablero } = require('./tablero');
 const { rutasDispositivos } = require('./dispositivos');
+const { rutasPersonal } = require('./personal');
 
 const app = express();
 // Vercel atiende por HTTPS detrás de un proxy: así req.protocol dice "https" (lo usa el cliente del banco).
@@ -90,6 +91,8 @@ app.use('/api', rutasTablero);
 
 // Notificaciones push: celulares registrados para recibir los avisos en tiempo real.
 app.use('/api', rutasDispositivos);
+// Alta y baja del personal (couriers, operadores y administradores) desde la App Admin.
+app.use('/api', rutasPersonal);
 
 app.use((req, res, next) => {
   next(error(404, 'RUTA_NO_ENCONTRADA', `No existe ${req.method} ${req.path}`));

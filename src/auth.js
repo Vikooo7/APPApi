@@ -95,7 +95,10 @@ rutasAuth.post('/social', async (req, res, next) => {
     const { rows } = await consulta('SELECT * FROM usuarios WHERE correo = $1', [perfil.correo]);
     const decision = decidirIngresoSocial({ existente: rows[0], correoVerificado: perfil.correoVerificado, app });
     if (decision.accion === 'rechazar') throw decision.error;
-    if (decision.accion === 'entrar') return res.json(emitirSesion(rows[0]));
+    if (decision.accion === 'entrar') {
+      if (rows[0].activo === false) throw errorCuentaInactiva();
+      return res.json(emitirSesion(rows[0]));
+    }
 
     // Cuenta nueva de cliente: no tiene contraseña propia (se guarda un hash imposible de adivinar).
     const nombre = perfil.nombre.replace(/\s+/g, ' ').slice(0, 80);
@@ -133,6 +136,7 @@ rutasAuth.post('/login', async (req, res, next) => {
     if (!bcrypt.compareSync(clave, usuario.clave_hash)) {
       throw error(401, 'CLAVE_INCORRECTA', 'La contraseña es incorrecta.');
     }
+    if (usuario.activo === false) throw errorCuentaInactiva();
 
     res.json(emitirSesion(usuario));
   } catch (e) {
@@ -140,7 +144,33 @@ rutasAuth.post('/login', async (req, res, next) => {
   }
 });
 
-/** Exige el encabezado Authorization: Bearer <token> y deja el perfil en req.usuario. */
+/** Una cuenta dada de baja (el empleado ya no trabaja en la empresa) no puede entrar. */
+function errorCuentaInactiva() {
+  return error(403, 'CUENTA_INACTIVA', 'Tu acceso a RutaLog fue desactivado. Consulta con la empresa.');
+}
+
+// Se recuerda por un minuto si cada cuenta está activa, para no consultar la base en cada petición.
+const CACHE_ACTIVO_MS = 60 * 1000;
+const cacheActivo = new Map();
+
+async function cuentaActiva(id) {
+  const guardado = cacheActivo.get(id);
+  if (guardado && guardado.hasta > Date.now()) return guardado.activo;
+  const { rows } = await consulta('SELECT activo FROM usuarios WHERE id = $1', [id]);
+  const activo = Boolean(rows[0]) && rows[0].activo !== false;
+  cacheActivo.set(id, { activo, hasta: Date.now() + CACHE_ACTIVO_MS });
+  return activo;
+}
+
+/** Al dar de baja o reactivar a alguien, el cambio vale de inmediato en este servidor. */
+function olvidarEstadoCuenta(id) {
+  cacheActivo.delete(id);
+}
+
+/**
+ * Exige el encabezado Authorization: Bearer <token> y deja el perfil en req.usuario.
+ * Si la cuenta fue dada de baja, la sesión deja de valer (las apps vuelven al inicio de sesión).
+ */
 function requiereSesion(req, res, next) {
   const encabezado = req.get('authorization') || '';
   const token = encabezado.startsWith('Bearer ') ? encabezado.slice(7) : null;
@@ -149,10 +179,14 @@ function requiereSesion(req, res, next) {
   }
   try {
     req.usuario = jwt.verify(token, SECRETO);
-    next();
   } catch (e) {
-    next(error(401, 'SESION_VENCIDA', 'Tu sesión venció. Vuelve a iniciar sesión.'));
+    return next(error(401, 'SESION_VENCIDA', 'Tu sesión venció. Vuelve a iniciar sesión.'));
   }
+  cuentaActiva(req.usuario.id)
+    .then((activa) =>
+      activa ? next() : next(error(401, 'CUENTA_INACTIVA', 'Tu acceso a RutaLog fue desactivado. Consulta con la empresa.'))
+    )
+    .catch(next);
 }
 
-module.exports = { rutasAuth, requiereSesion, error, validarRegistro };
+module.exports = { rutasAuth, requiereSesion, error, validarRegistro, olvidarEstadoCuenta, FORMATO_CORREO, CLAVE_MINIMA };

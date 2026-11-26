@@ -84,10 +84,10 @@ async function contarActivos(bd, courierId, excluirIds = []) {
 async function resolverCourier(bd, { courierId, transportista }) {
   let resultado;
   if (courierId !== undefined && courierId !== null) {
-    resultado = await bd.query("SELECT * FROM usuarios WHERE id = $1 AND rol = 'courier'", [Number(courierId)]);
+    resultado = await bd.query("SELECT * FROM usuarios WHERE id = $1 AND rol = 'courier' AND activo", [Number(courierId)]);
   } else if (transportista) {
     resultado = await bd.query(
-      "SELECT * FROM usuarios WHERE rol = 'courier' AND nombre || ' · ' || placa = $1",
+      "SELECT * FROM usuarios WHERE rol = 'courier' AND activo AND nombre || ' · ' || placa = $1",
       [String(transportista)]
     );
   } else {
