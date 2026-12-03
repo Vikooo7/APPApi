@@ -1,6 +1,6 @@
 # RutaLog Perú · API REST
 
-API compartida por la App Cliente y la App Operador.
+API compartida por las cuatro apps del proyecto: Cliente, Courier, Admin y la billetera Banco Andino.
 **Tecnología:** Node.js + Express · PostgreSQL en **Neon** · publicada en **Vercel**.
 
 ```
@@ -8,6 +8,66 @@ App Android → API REST (Vercel) → Base de datos remota (Neon)
 ```
 
 Las apps nunca se conectan a la base: todo pasa por esta API, que valida la sesión, los permisos y los conflictos.
+
+## Arquitectura
+
+```mermaid
+flowchart LR
+  C["App Cliente"] --> API
+  R["App Courier"] --> API
+  A["App Admin"] --> API
+  B["Billetera Banco Andino"] --> BANCO
+  API["API RutaLog<br>Express en Vercel<br>src/app.js"] --> NEON[("Neon PostgreSQL")]
+  API -->|HTTP + x-banco-clave| BANCO["Núcleo Banco Andino<br>src/banco"]
+  BANCO --> NEON
+  API -->|push| FCM["Firebase Cloud Messaging"]
+  CRON["Cron de Vercel<br>martes y viernes"] --> API
+  ML["ml/ (Colab)"] -.->|modelos JSON| API
+```
+
+| Carpeta | Qué contiene |
+|---|---|
+| `api/index.js` | Punto de entrada en Vercel (todas las rutas llegan aquí, ver `vercel.json`) |
+| `servidor-local.js` | El mismo servidor para correrlo en la PC (`npm start`) |
+| `src/` | Rutas y reglas: `auth.js` (JWT y roles), `envios.js` (`ejecutarUnaVez`, idempotencia), `courier.js`, `operacion.js`, `pagos.js`, `personal.js`, `privacidad.js`, `push.js`, `rutas-optimas.js` (ML-04), `ml/` (ML-01, ML-02, ML-03) |
+| `src/banco/` | Núcleo de Banco Andino |
+| `db/` | Esquema SQL; las migraciones están en `src/esquema.js` |
+| `test/` | Pruebas unitarias (`npm test`) |
+| `pruebas/` | Pruebas de punta a punta contra el servidor |
+| `ml/`, `bi/` | Notebook de machine learning y proyecto de Power BI |
+
+### ¿Por qué Vercel y no Render?
+
+La API se publicó en **Vercel** (aprobado por el docente) porque en el plan gratuito:
+
+- **No se duerme:** un servicio gratuito de Render se apaga tras 15 minutos sin uso y tarda cerca de un minuto en despertar; en Vercel la primera respuesta tarda pocos segundos.
+- **Incluye tareas programadas:** el corte de liquidaciones corre solo martes y viernes con el cron de `vercel.json`, sin pagar un servicio aparte.
+- **Se publica solo** con cada `git push` a `main`, con HTTPS, igual que Render.
+
+El código no depende de Vercel: `servidor-local.js` usa `process.env.PORT`, así que también corre en Render con `npm start`.
+
+## Capturas
+
+| `GET /api/health` (API publicada) | Web del comité de créditos (`/banco/comite`) |
+|---|---|
+| <img src="docs/capturas/salud.png" width="420"> | <img src="docs/capturas/comite.png" width="420"> |
+
+## Cómo ejecutarla
+
+1. `npm install`
+2. Crear un archivo `.env` (no se sube a GitHub) con `DATABASE_URL` de una **branch de pruebas** de Neon y `JWT_SECRET`. Opcionales: `FIREBASE_SERVICE_ACCOUNT`, `BANCO_CLAVE_API`, `BANCO_JWT_SECRET`, `CRON_SECRET`.
+3. `node --env-file=.env servidor-local.js` → `http://localhost:3000/api/health`.
+4. Para que una app use esta API local: compilarla con `-PurlApi=http://<IP-de-la-PC>:3000/` (la URL nunca se escribe en el código).
+
+## Pruebas (en lugar de Postman)
+
+En vez de una colección de Postman, las peticiones están **automatizadas en scripts**: hacen lo mismo que Postman (login, token, cada endpoint y su respuesta), pero comprueban el resultado solas y se pueden repetir en segundos después de cada cambio.
+
+| Comando | Qué prueba | Resultado |
+|---|---|---|
+| `npm test` | Reglas sin base de datos: riesgo ML-01, pronóstico, privacidad, rutas, banco, personal, push, tablero | **65 de 65** |
+| `node pruebas/probar-cliente.js http://localhost:3000/api` | Registro, edición, permisos y conflictos del remitente | Punta a punta |
+| `pruebas/probar-operacion.js`, `probar-courier.js`, `probar-pagos.js`, `probar-riesgo.js`, `probar-tablero.js`, `probar-personal.js`, `probar-push.js` | Cada flujo completo contra la API, siempre en una branch de prueba de Neon | **206 comprobaciones** en total |
 
 ## Endpoints
 
